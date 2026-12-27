@@ -398,8 +398,11 @@ std::unique_ptr<SharedMemoryChannel> SharedMemoryChannel::create(const Options& 
     m.ctrl = static_cast<ControlBlock*>(region);
     m.ring = static_cast<uint8_t*>(region) + dataOffset;
 
-    // Fresh shm is zero-filled; be explicit and initialize every field.
-    std::memset(m.ctrl, 0, static_cast<size_t>(dataOffset));
+    // Fresh shm is zero-filled; be explicit and clear every field (including
+    // the padding up to dataOffset). The void* cast is intentional: this is
+    // POSIX shared memory, not a C++ object under construction, so value
+    // initialization would not give the cross-process zeroed layout we need.
+    std::memset(static_cast<void*>(m.ctrl), 0, static_cast<size_t>(dataOffset));
     m.ctrl->version.store(internal::kLayoutVersion, std::memory_order_relaxed);
     m.ctrl->mode.store(static_cast<uint32_t>(options.mode), std::memory_order_relaxed);
     m.ctrl->capacity = capacity;
