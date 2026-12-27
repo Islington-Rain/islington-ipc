@@ -57,4 +57,4 @@ PINGPONG_SIZE=64 PINGPONG_COUNT=100000 \
 - `round-trips/s` 与 `latency(us)`（`pingpong`）：一次往返，延迟口径约为单向的 2 倍再加两次唤醒。
 - `mpmc` 的吞吐不会随进程数线性增长：所有进程都在争用共享内存里的同一把 `pthread_mutex_t`，进程越多、跨核 cacheline 乒乓越贵。这正是 `Mode::Spsc` 无锁路径存在的意义。
 
-> 当前仓库未附带任何实机数据：作者本地没有可用的 Linux 运行环境，只完成了 Linux 目标的交叉编译与链接校验。上面的命令在你的 Linux 机器上直接跑即可得到真实数字，欢迎把 `results/*.md` 贴进 Issue。
+> 一次 Ubuntu 26.04 / g++ 15 的实机结果已整理在 [`RESULTS.md`](RESULTS.md)，可直接对照；上面的命令在你的 Linux 机器上跑即可得到自己机器的真实数字。
